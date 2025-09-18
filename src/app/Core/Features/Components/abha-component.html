@@ -1,0 +1,119 @@
+<!-- <div class="container">
+  <h3>ABHA Registration</h3>
+
+  <div class="form-group">
+    <label>Enter Mobile Number</label>
+    <input
+      type="text"
+      [value]="Mobile()"
+      (input)="Mobile.set($any($event.target).value)"
+      maxlength="10"
+    />
+    <button 
+      (click)="RequestOtp()"
+      [disabled]="Mobile().length !== 10"
+    >
+      Send OTP
+    </button>
+  </div>
+
+  <div *ngIf="Step() >= 2" class="form-group">
+    <label>Enter OTP</label>
+    <input
+      type="text"
+      [value]="Otp()"
+      (input)="Otp.set($any($event.target).value)"
+      maxlength="6"
+    />
+    <button 
+      (click)="VerifyOtp()"
+      [disabled]="Otp().length !== 6"
+    >
+      Verify OTP
+    </button>
+  </div>
+
+  
+  <div *ngIf="Step() >= 3 && AbhaAccounts().length > 0" class="form-group">
+    <label>Select ABHA Account</label>
+    <div *ngFor="let acc of AbhaAccounts()">
+      <input
+        type="radio"
+        name="abhaAccount"
+        [value]="acc.abhaNumber"
+        (change)="SelectedAbha.set(acc)"
+      />
+      ABHA Number: {{ acc.abhaNumber }} | 
+      ABHA Address: {{ acc.preferredAbhaAddress }} | 
+      Name: {{ acc.name }}
+    </div>
+  </div>
+</div> -->
+<div class="container">
+  <h3>ABHA Registration</h3>
+
+  <!-- Step 1: Mobile Input -->
+  <div class="form-group center-group">
+    <label>Enter Mobile Number</label>
+    <input
+      type="text"
+      [value]="Mobile()"
+      (input)="Mobile.set($any($event.target).value)"
+      maxlength="10"
+    />
+    <button 
+      (click)="RequestOtp()"
+      [disabled]="Mobile().length !== 10"
+    >
+      Send OTP
+    </button>
+  </div>
+
+  <!-- Step 2: OTP Input -->
+  <div *ngIf="Step() >= 2" class="form-group center-group">
+    <label>Enter OTP</label>
+    <input
+      type="text"
+      [value]="Otp()"
+      (input)="Otp.set($any($event.target).value)"
+      maxlength="6"
+    />
+    <button 
+      (click)="VerifyOtp()"
+      [disabled]="Otp().length !== 6"
+    >
+      Verify OTP
+    </button>
+  </div>
+
+  <!-- Step 3: Select ABHA Account -->
+  <div *ngIf="Step() >= 3" class="boxes-container">
+    <!-- ABHA Accounts Box -->
+    <div class="box abha-box">
+      <h4>ABHA Accounts</h4>
+      <div *ngIf="AbhaAccounts().length > 0; else noAccounts">
+        <div *ngFor="let acc of AbhaAccounts()" class="abha-account">
+          <input
+            type="radio"
+            name="abhaAccount"
+            [value]="acc.abhaNumber"
+            (change)="SelectedAbha.set(acc)"
+          />
+          ABHA Number: {{ acc.abhaNumber }} | 
+          ABHA Address: {{ acc.preferredAbhaAddress }} | 
+          Name: {{ acc.name }}
+        </div>
+      </div>
+      <ng-template #noAccounts>
+        <p>No ABHA accounts found.</p>
+      </ng-template>
+    </div>
+
+    <!-- Danphe EMR Box -->
+    <div class="box danphe-box">
+      <h4>Danphe EMR</h4>
+      <p>Welcome to Danphe EMR! You can access patient data and manage records here.</p>
+      <!-- Add any other content you want in this box -->
+    </div>
+  </div>
+</div>
